@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+projeto1/target/
+projeto1/dbt_packages/
+logs/
+projeto1/logs/
+subtle-chimera-486914-m6-879d1a177715.json
+.env
+projeto1/profiles.yml
+projeto1/.user.yml

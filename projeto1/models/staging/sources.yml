@@ -1,0 +1,175 @@
+sources:
+    - name: ecommerce
+      description: Camada raw dos dados vindo do DW - Ecommerce
+      database: subtle-chimera-486914-m6
+      schema: dbt_dw
+      loader: bigquery
+      tables:
+          - name: clientes
+            description: informações dos clientes
+            columns:
+                - name: id
+                  description: identificador do cliente
+                  tests:
+                    - unique
+                    - not_null
+                - name: nome
+                  description: nome do cliente
+                  tests:
+                    - not_null
+                - name: email
+                  description: email do cliente
+                - name: telefone
+                  description: telefone do cliente
+                - name: data_registro
+                  description: data de registro do cliente
+                  tests:
+                    - not_null
+          - name: produtos
+            columns:
+                - name: id
+                  description: identificador do produto
+                  tests:
+                    - unique
+                    - not_null
+                - name: nome
+                  description: nome do produto
+                  tests:
+                    - not_null
+                - name: descricao
+                  description: descrição do produto
+                - name: categoria_id
+                  description: identificador da categoria do produto
+                - name: preco
+                  description: preço do produto
+                  tests:
+                    - not_null
+                - name: marca
+                  description: marca do produto
+                - name: estoque
+                  description: quantidade em estoque do produto
+                - name: data_cadastro
+                  description: data de cadastro do produto
+                  tests:
+                    - not_null
+
+          - name: carrinho
+            columns:
+              - name: cliente_id
+                description: identificador do cliente
+                tests:
+                  - not_null
+              - name: produto_id
+                description: identificador do produto
+                tests:
+                  - not_null
+              - name: quantidade
+                description: quantidade de produtos no carrinho
+              - name: data_adicionado
+                description: data em que o produto foi adicionado ao carrinho
+
+          - name: avaliacoes
+            columns:
+                
+              - name: cliente_id
+                description: identificador do cliente
+                tests:
+                  - not_null
+              - name: produto_id
+                description: identificador do produto
+                tests:
+                  - not_null
+              - name: nota
+                description: nota da avaliação
+              - name: comentario
+                description: comentário da avaliação
+              - name: data_avaliacao
+                description: data da avaliação
+                tests:
+                  - not_null
+
+          - name: categorias
+            columns:
+              - name: id
+                description: identificador da categoria
+                tests:
+                  - unique
+                  - not_null
+              - name: nome
+                description: nome da categoria
+                tests:
+                  - not_null
+
+          - name: itens_pedidos
+            columns:
+              - name: pedido_id
+                description: identificador do pedido
+                tests:
+                  - not_null
+              - name: produto_id
+                description: identificador do produto
+                tests:
+                  - not_null
+              - name: quantidade
+                description: quantidade de produtos no pedido
+              - name: preco_unitario
+                description: preço unitário do produto no pedido
+                tests:
+                  - not_null
+              - name: subtotal
+                description: subtotal do item no pedido
+                tests:
+                  - not_null
+
+          - name: pagamentos
+            columns:
+              - name: id
+                description: identificador do pagamento
+                tests:
+                  - unique
+                  - not_null
+              - name: pedido_id
+                description: identificador do pedido
+                tests:
+                  - not_null
+              - name: valor
+                description: valor do pagamento
+                tests:
+                  - not_null
+              - name: metodo
+                description: metodo do pagamento
+                tests:
+                  - not_null
+              - name: status
+                description: status do pagamento
+                tests:
+                  - not_null
+              - name: data_pagamento
+                description: data do pagamento
+                tests:
+                  - not_null
+
+          - name: pedidos
+            columns:
+              - name: id
+                description: identificador do pedido
+                tests:
+                  - unique
+                  - not_null
+              - name: cliente_id
+                description: identificador do cliente
+                tests:
+                  - not_null
+              - name: endereco_id
+                description: identificador do endereço
+                tests:
+                  - not_null
+              - name: data_pedido
+                description: data do pedido
+                tests:
+                  - not_null
+              - name: status
+                description: status do pedido
+                tests:
+                  - not_null
+                    

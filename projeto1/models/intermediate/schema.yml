@@ -1,0 +1,60 @@
+version: 2
+
+models:
+  - name: int_pedidos_vendidos
+    description: "A comprehensive view of orders, including customer and payment details"
+    columns:
+      - name: pedido_id
+        description: "The primary key for the orders table"
+      - name: cliente_id
+        description: "The identifier for the customer who made the order"
+      - name: endereco_id
+        description: "The identifier for the address associated with the order"
+      - name: data_pedido
+        description: "The date when the order was placed"
+      - name: status
+        description: "The current status of the order"
+      - name: produto_id
+        description: "The identifier for the product in the order"
+      - name: quantidade
+        description: "The quantity of the product in the order"
+      - name: preco_unitario
+        description: "The unit price of the product in the order"
+      - name: subtotal
+        description: "The subtotal for the product in the order"
+      - name: nome_produto
+        description: "The name of the product in the order"
+      - name: categoria_id
+        description: "The identifier for the category of the product in the order"
+      - name: preco_produto
+        description: "The price of the product in the order"
+      - name: marca_produto
+        description: "The brand of the product in the order"
+      - name: estoque_produto
+        description: "The stock quantity of the product in the order"
+      - name: data_cadastro_produto
+        description: "The date when the product was registered in the system"
+  
+  - name: int_pagamentos
+    description: "A comprehensive view of payments, including order and customer details"
+    columns:
+      - name: pagamento_id
+        description: "The primary key for the payments table"
+      - name: pedido_id
+        description: "The identifier for the order associated with the payment"
+      - name: valor
+        description: "The amount of the payment"
+      - name: metodo
+        description: "The method used for the payment"
+      - name: status_pagamento
+        description: "The current status of the payment"
+      - name: data_pagamento
+        description: "The date when the payment was made"
+      - name: cliente_id
+        description: "The identifier for the customer who made the payment"
+      - name: endereco_id
+        description: "The identifier for the address associated with the payment"
+      - name: data_pedido
+        description: "The date when the order associated with the payment was placed"
+      - name: status_pedido
+        description: "The current status of the order associated with the payment"
